@@ -76,11 +76,11 @@
       z-index: 1;
       height: 100vh;
       width: 100vw;
-      padding: 50px 58px;
+      padding: 58px 64px;
       display: grid;
-      grid-template-columns: 0.72fr 1.5fr;
+      grid-template-columns: 0.76fr 1.45fr;
       align-items: center;
-      gap: 54px;
+      gap: 60px;
     }
 
     .hero { padding-top: 48px; }
@@ -115,9 +115,9 @@
     .departures-card {
       justify-self: end;
       width: 100%;
-      height: calc(100vh - 100px);
-      min-height: 760px;
-      padding: 30px 38px 26px;
+      height: calc(100vh - 116px);
+      min-height: 690px;
+      padding: 34px 42px 30px;
       border: 1px solid var(--border);
       border-radius: 36px;
       background: var(--card);
@@ -147,8 +147,8 @@
     }
 
     .station-name {
-      margin: 0 0 16px;
-      font-size: 34px;
+      margin: 0 0 20px;
+      font-size: 36px;
       line-height: 1.05;
       letter-spacing: -0.04em;
       font-weight: 800;
@@ -158,11 +158,11 @@
 
     .departure {
       display: grid;
-      grid-template-columns: 82px minmax(0, 1fr) 82px;
-      gap: 16px;
+      grid-template-columns: 88px minmax(0, 1fr) 92px;
+      gap: 18px;
       align-items: center;
-      min-height: 49px;
-      padding: 6px 0;
+      min-height: 61px;
+      padding: 8px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
@@ -170,16 +170,16 @@
     .departure:last-child { border-bottom: 0; padding-bottom: 0; }
 
     .time {
-      font-size: 25px;
+      font-size: 27px;
       line-height: 1;
       font-weight: 800;
       letter-spacing: -0.04em;
     }
 
     .delay {
-      margin-top: 3px;
+      margin-top: 4px;
       color: var(--danger);
-      font-size: 14px;
+      font-size: 15px;
       line-height: 1;
       font-weight: 800;
       white-space: nowrap;
@@ -187,25 +187,25 @@
 
     .destination {
       margin: 0;
-      font-size: 21px;
-      line-height: 1.05;
+      font-size: 23px;
+      line-height: 1.06;
       letter-spacing: -0.035em;
       font-weight: 800;
       overflow-wrap: anywhere;
     }
 
     .details {
-      margin-top: 3px;
+      margin-top: 4px;
       color: var(--muted);
-      font-size: 11px;
-      line-height: 1.25;
+      font-size: 13px;
+      line-height: 1.2;
     }
 
     .message {
-      margin-top: 2px;
-      color: rgba(255, 255, 255, 0.86);
+      margin-top: 3px;
+      color: rgba(255, 255, 255, 0.88);
       font-size: 12px;
-      line-height: 1.25;
+      line-height: 1.2;
     }
 
     .cancelled {
@@ -217,15 +217,15 @@
 
     .track-label {
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       font-weight: 700;
     }
 
     .track {
-      margin-top: 2px;
-      font-size: 23px;
+      margin-top: 3px;
+      font-size: 25px;
       line-height: 1;
       font-weight: 800;
       letter-spacing: -0.04em;
@@ -234,10 +234,10 @@
     .track.changed { color: var(--danger); }
 
     .track-change {
-      margin-top: 2px;
+      margin-top: 3px;
       color: var(--danger);
       font-size: 11px;
-      line-height: 1.15;
+      line-height: 1.1;
       font-weight: 700;
     }
 
@@ -250,20 +250,20 @@
 
     @media (max-width: 1400px) {
       .page {
-        padding: 36px 40px;
-        grid-template-columns: 0.62fr 1.6fr;
-        gap: 34px;
+        padding: 38px 42px;
+        grid-template-columns: 0.64fr 1.55fr;
+        gap: 36px;
       }
 
-      .brand-mark { top: 28px; left: 40px; }
-      .departures-card { height: calc(100vh - 72px); min-height: 720px; padding: 25px 28px 22px; }
-      .station-name { font-size: 29px; margin-bottom: 12px; }
-      .departure { grid-template-columns: 72px minmax(0, 1fr) 68px; gap: 11px; min-height: 45px; padding: 5px 0; }
-      .time { font-size: 22px; }
-      .destination { font-size: 18px; }
+      .brand-mark { top: 30px; left: 42px; }
+      .departures-card { height: calc(100vh - 76px); min-height: 650px; padding: 28px 30px 24px; }
+      .station-name { font-size: 31px; margin-bottom: 14px; }
+      .departure { grid-template-columns: 76px minmax(0, 1fr) 74px; gap: 12px; min-height: 54px; padding: 6px 0; }
+      .time { font-size: 23px; }
+      .destination { font-size: 19px; }
       .details { font-size: 12px; }
       .message { font-size: 11px; }
-      .track { font-size: 20px; }
+      .track { font-size: 21px; }
     }
   </style>
 </head>
@@ -295,10 +295,9 @@
   <script>
     var WORKER_URL = 'https://ns-trein-api.geert-6cb.workers.dev/';
     var STATION_CODE = 'ASD';
-    var REFRESH_INTERVAL_MS = 30000;
     var MAX_DEPARTURES = 10;
     var WALK_TIME_MINUTES = 15;
-    var CLOCK_OFFSET_MINUTES = 120;
+    var REFRESH_INTERVAL_MS = 30000;
     var lastSuccessfulHtml = '';
 
     function clean(value) {
@@ -326,10 +325,6 @@
       return match ? match[1] + ':' + match[2] : '--:--';
     }
 
-    function getCorrectedNow() {
-      return new Date(Date.now() + CLOCK_OFFSET_MINUTES * 60000);
-    }
-
     function getDelayMinutes(item) {
       var planned = parseNsDate(item.plannedDateTime);
       var actual = parseNsDate(item.actualDateTime);
@@ -338,12 +333,20 @@
     }
 
     function getDestination(item) {
-      return clean(item.direction || (item.recognizableDestination && item.recognizableDestination.name) || 'Unknown destination');
+      return clean(
+        item.direction ||
+        (item.recognizableDestination && item.recognizableDestination.name) ||
+        'Unknown destination'
+      );
     }
 
     function getTrainType(item) {
       if (item.product) {
-        return clean(item.product.longCategoryName || item.product.shortCategoryName || item.trainCategory);
+        return clean(
+          item.product.longCategoryName ||
+          item.product.shortCategoryName ||
+          item.trainCategory
+        );
       }
       return clean(item.trainCategory || 'Train');
     }
@@ -351,23 +354,37 @@
     function getMessage(item) {
       if (item.cancelled) return 'Cancelled';
       if (!Array.isArray(item.messages) || !item.messages.length) return '';
+
       return item.messages
         .map(function (message) { return clean(message && message.message); })
         .filter(Boolean)
         .join(' · ');
     }
 
-    function renderDepartures(payload) {
+    function renderDepartures(data) {
       var container = document.getElementById('departures');
-      var cutoff = getCorrectedNow().getTime() + WALK_TIME_MINUTES * 60000;
-      var departures = payload && payload.payload && Array.isArray(payload.payload.departures)
-        ? payload.payload.departures
-            .filter(function (item) {
-              var departure = parseNsDate(item.actualDateTime || item.plannedDateTime);
-              return departure && departure.getTime() >= cutoff;
-            })
-            .slice(0, MAX_DEPARTURES)
+      var allDepartures = data && data.payload && Array.isArray(data.payload.departures)
+        ? data.payload.departures
         : [];
+      var serverNow = parseNsDate(data && data.serverTime);
+
+      if (!serverNow) {
+        throw new Error('Worker response does not contain a valid serverTime');
+      }
+
+      var cutoffTime = serverNow.getTime() + WALK_TIME_MINUTES * 60000;
+
+      var departures = allDepartures
+        .filter(function (item) {
+          var actualDeparture = parseNsDate(item.actualDateTime || item.plannedDateTime);
+          return actualDeparture && actualDeparture.getTime() >= cutoffTime;
+        })
+        .sort(function (a, b) {
+          var aTime = parseNsDate(a.actualDateTime || a.plannedDateTime);
+          var bTime = parseNsDate(b.actualDateTime || b.plannedDateTime);
+          return aTime.getTime() - bTime.getTime();
+        })
+        .slice(0, MAX_DEPARTURES);
 
       if (!departures.length) {
         container.innerHTML = '<div class="status">No departures available.</div>';
@@ -394,12 +411,16 @@
             '<div>' +
               '<h3 class="destination">' + escapeHtml(getDestination(item)) + '</h3>' +
               '<div class="details">' + escapeHtml(getTrainType(item)) + '</div>' +
-              (message ? '<div class="message' + (item.cancelled ? ' cancelled' : '') + '">' + escapeHtml(message) + '</div>' : '') +
+              (message
+                ? '<div class="message' + (item.cancelled ? ' cancelled' : '') + '">' + escapeHtml(message) + '</div>'
+                : '') +
             '</div>' +
             '<div class="track-block">' +
               '<div class="track-label">Platform</div>' +
               '<div class="track' + (trackChanged ? ' changed' : '') + '">' + escapeHtml(actualTrack) + '</div>' +
-              (trackChanged ? '<div class="track-change">was ' + escapeHtml(plannedTrack) + '</div>' : '') +
+              (trackChanged
+                ? '<div class="track-change">was ' + escapeHtml(plannedTrack) + '</div>'
+                : '') +
             '</div>' +
           '</article>';
       });
