@@ -296,7 +296,9 @@
     var WORKER_URL = 'https://ns-trein-api.geert-6cb.workers.dev/';
     var STATION_CODE = 'ASD';
     var REFRESH_INTERVAL_MS = 30000;
-    var MAX_DEPARTURES = 14;
+    var MAX_DEPARTURES = 10;
+    var WALK_TIME_MINUTES = 15;
+    var CLOCK_OFFSET_MINUTES = 120;
     var lastSuccessfulHtml = '';
 
     function clean(value) {
@@ -322,6 +324,10 @@
     function formatNsTime(value) {
       var match = String(value || '').match(/T(\d{2}):(\d{2})/);
       return match ? match[1] + ':' + match[2] : '--:--';
+    }
+
+    function getCorrectedNow() {
+      return new Date(Date.now() + CLOCK_OFFSET_MINUTES * 60000);
     }
 
     function getDelayMinutes(item) {
@@ -353,8 +359,14 @@
 
     function renderDepartures(payload) {
       var container = document.getElementById('departures');
+      var cutoff = getCorrectedNow().getTime() + WALK_TIME_MINUTES * 60000;
       var departures = payload && payload.payload && Array.isArray(payload.payload.departures)
-        ? payload.payload.departures.slice(0, MAX_DEPARTURES)
+        ? payload.payload.departures
+            .filter(function (item) {
+              var departure = parseNsDate(item.actualDateTime || item.plannedDateTime);
+              return departure && departure.getTime() >= cutoff;
+            })
+            .slice(0, MAX_DEPARTURES)
         : [];
 
       if (!departures.length) {
