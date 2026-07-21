@@ -76,11 +76,11 @@
       z-index: 1;
       height: 100vh;
       width: 100vw;
-      padding: 72px;
+      padding: 50px 58px;
       display: grid;
-      grid-template-columns: 0.82fr 1.35fr;
+      grid-template-columns: 0.72fr 1.5fr;
       align-items: center;
-      gap: 72px;
+      gap: 54px;
     }
 
     .hero { padding-top: 48px; }
@@ -115,8 +115,9 @@
     .departures-card {
       justify-self: end;
       width: 100%;
-      min-height: 700px;
-      padding: 42px 46px 38px;
+      height: calc(100vh - 100px);
+      min-height: 760px;
+      padding: 30px 38px 26px;
       border: 1px solid var(--border);
       border-radius: 36px;
       background: var(--card);
@@ -146,8 +147,8 @@
     }
 
     .station-name {
-      margin: 0 0 26px;
-      font-size: 38px;
+      margin: 0 0 16px;
+      font-size: 34px;
       line-height: 1.05;
       letter-spacing: -0.04em;
       font-weight: 800;
@@ -157,11 +158,11 @@
 
     .departure {
       display: grid;
-      grid-template-columns: 94px minmax(0, 1fr) 94px;
-      gap: 20px;
-      align-items: start;
-      min-height: 82px;
-      padding: 15px 0 14px;
+      grid-template-columns: 82px minmax(0, 1fr) 82px;
+      gap: 16px;
+      align-items: center;
+      min-height: 49px;
+      padding: 6px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
@@ -169,16 +170,16 @@
     .departure:last-child { border-bottom: 0; padding-bottom: 0; }
 
     .time {
-      font-size: 32px;
+      font-size: 25px;
       line-height: 1;
       font-weight: 800;
       letter-spacing: -0.04em;
     }
 
     .delay {
-      margin-top: 7px;
+      margin-top: 3px;
       color: var(--danger);
-      font-size: 17px;
+      font-size: 14px;
       line-height: 1;
       font-weight: 800;
       white-space: nowrap;
@@ -186,7 +187,7 @@
 
     .destination {
       margin: 0;
-      font-size: 27px;
+      font-size: 21px;
       line-height: 1.05;
       letter-spacing: -0.035em;
       font-weight: 800;
@@ -194,16 +195,16 @@
     }
 
     .details {
-      margin-top: 7px;
+      margin-top: 3px;
       color: var(--muted);
-      font-size: 16px;
+      font-size: 11px;
       line-height: 1.25;
     }
 
     .message {
-      margin-top: 5px;
+      margin-top: 2px;
       color: rgba(255, 255, 255, 0.86);
-      font-size: 14px;
+      font-size: 12px;
       line-height: 1.25;
     }
 
@@ -223,8 +224,8 @@
     }
 
     .track {
-      margin-top: 4px;
-      font-size: 29px;
+      margin-top: 2px;
+      font-size: 23px;
       line-height: 1;
       font-weight: 800;
       letter-spacing: -0.04em;
@@ -233,9 +234,9 @@
     .track.changed { color: var(--danger); }
 
     .track-change {
-      margin-top: 6px;
+      margin-top: 2px;
       color: var(--danger);
-      font-size: 13px;
+      font-size: 11px;
       line-height: 1.15;
       font-weight: 700;
     }
@@ -249,18 +250,20 @@
 
     @media (max-width: 1400px) {
       .page {
-        padding: 46px;
-        grid-template-columns: 0.68fr 1.5fr;
-        gap: 42px;
+        padding: 36px 40px;
+        grid-template-columns: 0.62fr 1.6fr;
+        gap: 34px;
       }
 
-      .brand-mark { top: 36px; left: 46px; }
-      .departures-card { min-height: 650px; padding: 34px 34px 30px; }
-      .station-name { font-size: 32px; }
-      .departure { grid-template-columns: 82px minmax(0, 1fr) 78px; gap: 14px; min-height: 74px; }
-      .time { font-size: 27px; }
-      .destination { font-size: 23px; }
-      .track { font-size: 25px; }
+      .brand-mark { top: 28px; left: 40px; }
+      .departures-card { height: calc(100vh - 72px); min-height: 720px; padding: 25px 28px 22px; }
+      .station-name { font-size: 29px; margin-bottom: 12px; }
+      .departure { grid-template-columns: 72px minmax(0, 1fr) 68px; gap: 11px; min-height: 45px; padding: 5px 0; }
+      .time { font-size: 22px; }
+      .destination { font-size: 18px; }
+      .details { font-size: 12px; }
+      .message { font-size: 11px; }
+      .track { font-size: 20px; }
     }
   </style>
 </head>
@@ -293,7 +296,7 @@
     var WORKER_URL = 'https://ns-trein-api.geert-6cb.workers.dev/';
     var STATION_CODE = 'ASD';
     var REFRESH_INTERVAL_MS = 30000;
-    var MAX_DEPARTURES = 7;
+    var MAX_DEPARTURES = 14;
     var lastSuccessfulHtml = '';
 
     function clean(value) {
@@ -316,12 +319,9 @@
       return isNaN(date.getTime()) ? null : date;
     }
 
-    function twoDigits(number) {
-      return number < 10 ? '0' + number : String(number);
-    }
-
-    function formatTime(date) {
-      return twoDigits(date.getHours()) + ':' + twoDigits(date.getMinutes());
+    function formatNsTime(value) {
+      var match = String(value || '').match(/T(\d{2}):(\d{2})/);
+      return match ? match[1] + ':' + match[2] : '--:--';
     }
 
     function getDelayMinutes(item) {
@@ -365,8 +365,7 @@
       var html = '';
 
       departures.forEach(function (item) {
-        var planned = parseNsDate(item.plannedDateTime);
-        var departureTime = planned ? formatTime(planned) : '--:--';
+        var departureTime = formatNsTime(item.plannedDateTime);
         var delay = getDelayMinutes(item);
         var plannedTrack = clean(item.plannedTrack || '');
         var actualTrack = clean(item.actualTrack || plannedTrack || '–');
