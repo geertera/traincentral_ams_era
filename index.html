@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Amsterdam Centraal Departures</title>
+
+  <style>
+    :root {
+      --era-pink: #ff2e63;
+      --era-orange: #ff7a1a;
+      --era-purple: #7c3cff;
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.66);
+      --card: rgba(10, 10, 10, 0.76);
+      --border: rgba(255, 255, 255, 0.15);
+      --danger: #ff4d5f;
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      color: var(--text);
+      background: #050505;
+      font-family: Arial, Helvetica, "Liberation Sans", sans-serif;
+    }
+
+    body {
+      background:
+        linear-gradient(115deg, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.86) 48%, rgba(0, 0, 0, 0.58) 100%),
+        linear-gradient(135deg, #111111 0%, #050505 58%, #190815 100%);
+    }
+
+    .background-accent {
+      position: fixed;
+      right: -240px;
+      bottom: -280px;
+      width: 720px;
+      height: 720px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 46, 99, 0.34), rgba(124, 60, 255, 0.18) 42%, transparent 68%);
+      z-index: 0;
+    }
+
+    .brand-mark {
+      position: fixed;
+      top: 58px;
+      left: 72px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      letter-spacing: 0.18em;
+      font-size: 16px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .brand-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--era-pink);
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      height: 100vh;
+      width: 100vw;
+      padding: 72px;
+      display: grid;
+      grid-template-columns: 0.82fr 1.35fr;
+      align-items: center;
+      gap: 72px;
+    }
+
+    .hero { padding-top: 48px; }
+
+    .eyebrow {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .title {
+      margin: 0;
+      font-size: clamp(82px, 7vw, 124px);
+      line-height: 0.9;
+      letter-spacing: -0.08em;
+      font-weight: 800;
+      text-transform: uppercase;
+      max-width: 760px;
+    }
+
+    .accent-line {
+      width: 250px;
+      height: 8px;
+      margin-top: 36px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--era-pink), var(--era-orange), var(--era-purple));
+    }
+
+    .departures-card {
+      justify-self: end;
+      width: 100%;
+      min-height: 700px;
+      padding: 42px 46px 38px;
+      border: 1px solid var(--border);
+      border-radius: 36px;
+      background: var(--card);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .departures-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 7px;
+      border-radius: 36px 36px 0 0;
+      background: linear-gradient(90deg, var(--era-pink), var(--era-orange), var(--era-purple));
+    }
+
+    .card-label {
+      color: var(--muted);
+      font-size: 16px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .station-name {
+      margin: 0 0 26px;
+      font-size: 38px;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+    }
+
+    .departure-list { display: grid; }
+
+    .departure {
+      display: grid;
+      grid-template-columns: 94px minmax(0, 1fr) 94px;
+      gap: 20px;
+      align-items: start;
+      min-height: 82px;
+      padding: 15px 0 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .departure:first-child { padding-top: 0; }
+    .departure:last-child { border-bottom: 0; padding-bottom: 0; }
+
+    .time {
+      font-size: 32px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .delay {
+      margin-top: 7px;
+      color: var(--danger);
+      font-size: 17px;
+      line-height: 1;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .destination {
+      margin: 0;
+      font-size: 27px;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .details {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.25;
+    }
+
+    .message {
+      margin-top: 5px;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 14px;
+      line-height: 1.25;
+    }
+
+    .cancelled {
+      color: var(--danger);
+      font-weight: 800;
+    }
+
+    .track-block { text-align: right; }
+
+    .track-label {
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .track {
+      margin-top: 4px;
+      font-size: 29px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .track.changed { color: var(--danger); }
+
+    .track-change {
+      margin-top: 6px;
+      color: var(--danger);
+      font-size: 13px;
+      line-height: 1.15;
+      font-weight: 700;
+    }
+
+    .status {
+      color: var(--muted);
+      font-size: 24px;
+      line-height: 1.35;
+      margin-top: 90px;
+    }
+
+    @media (max-width: 1400px) {
+      .page {
+        padding: 46px;
+        grid-template-columns: 0.68fr 1.5fr;
+        gap: 42px;
+      }
+
+      .brand-mark { top: 36px; left: 46px; }
+      .departures-card { min-height: 650px; padding: 34px 34px 30px; }
+      .station-name { font-size: 32px; }
+      .departure { grid-template-columns: 82px minmax(0, 1fr) 78px; gap: 14px; min-height: 74px; }
+      .time { font-size: 27px; }
+      .destination { font-size: 23px; }
+      .track { font-size: 25px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="background-accent"></div>
+
+  <div class="brand-mark">
+    <div class="brand-dot"></div>
+    We Are Era
+  </div>
+
+  <main class="page">
+    <section class="hero" aria-label="Live train departures">
+      <div class="eyebrow">Public Transport Live</div>
+      <h1 class="title">Train departures</h1>
+      <div class="accent-line"></div>
+    </section>
+
+    <section class="departures-card" aria-label="Amsterdam Centraal departures">
+      <div class="card-label">Departures from</div>
+      <h2 class="station-name">Amsterdam Centraal</h2>
+      <div id="departures" class="departure-list">
+        <div class="status">Loading departures...</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    var WORKER_URL = 'https://ns-trein-api.geert-6cb.workers.dev/';
+    var STATION_CODE = 'ASD';
+    var REFRESH_INTERVAL_MS = 30000;
+    var MAX_DEPARTURES = 7;
+    var lastSuccessfulHtml = '';
+
+    function clean(value) {
+      return String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
+    }
+
+    function escapeHtml(value) {
+      return clean(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function parseNsDate(value) {
+      if (!value) return null;
+      var normalized = String(value).replace(/([+-]\d{2})(\d{2})$/, '$1:$2');
+      var date = new Date(normalized);
+      return isNaN(date.getTime()) ? null : date;
+    }
+
+    function twoDigits(number) {
+      return number < 10 ? '0' + number : String(number);
+    }
+
+    function formatTime(date) {
+      return twoDigits(date.getHours()) + ':' + twoDigits(date.getMinutes());
+    }
+
+    function getDelayMinutes(item) {
+      var planned = parseNsDate(item.plannedDateTime);
+      var actual = parseNsDate(item.actualDateTime);
+      if (!planned || !actual) return 0;
+      return Math.max(0, Math.round((actual.getTime() - planned.getTime()) / 60000));
+    }
+
+    function getDestination(item) {
+      return clean(item.direction || (item.recognizableDestination && item.recognizableDestination.name) || 'Unknown destination');
+    }
+
+    function getTrainType(item) {
+      if (item.product) {
+        return clean(item.product.longCategoryName || item.product.shortCategoryName || item.trainCategory);
+      }
+      return clean(item.trainCategory || 'Train');
+    }
+
+    function getMessage(item) {
+      if (item.cancelled) return 'Cancelled';
+      if (!Array.isArray(item.messages) || !item.messages.length) return '';
+      return item.messages
+        .map(function (message) { return clean(message && message.message); })
+        .filter(Boolean)
+        .join(' · ');
+    }
+
+    function renderDepartures(payload) {
+      var container = document.getElementById('departures');
+      var departures = payload && payload.payload && Array.isArray(payload.payload.departures)
+        ? payload.payload.departures.slice(0, MAX_DEPARTURES)
+        : [];
+
+      if (!departures.length) {
+        container.innerHTML = '<div class="status">No departures available.</div>';
+        return;
+      }
+
+      var html = '';
+
+      departures.forEach(function (item) {
+        var planned = parseNsDate(item.plannedDateTime);
+        var departureTime = planned ? formatTime(planned) : '--:--';
+        var delay = getDelayMinutes(item);
+        var plannedTrack = clean(item.plannedTrack || '');
+        var actualTrack = clean(item.actualTrack || plannedTrack || '–');
+        var trackChanged = Boolean(plannedTrack && actualTrack && plannedTrack !== actualTrack);
+        var message = getMessage(item);
+        var cancelledClass = item.cancelled ? ' cancelled' : '';
+
+        html +=
+          '<article class="departure' + cancelledClass + '">' +
+            '<div>' +
+              '<div class="time">' + escapeHtml(departureTime) + '</div>' +
+              (delay > 0 ? '<div class="delay">+' + delay + ' min</div>' : '') +
+            '</div>' +
+            '<div>' +
+              '<h3 class="destination">' + escapeHtml(getDestination(item)) + '</h3>' +
+              '<div class="details">' + escapeHtml(getTrainType(item)) + '</div>' +
+              (message ? '<div class="message' + (item.cancelled ? ' cancelled' : '') + '">' + escapeHtml(message) + '</div>' : '') +
+            '</div>' +
+            '<div class="track-block">' +
+              '<div class="track-label">Platform</div>' +
+              '<div class="track' + (trackChanged ? ' changed' : '') + '">' + escapeHtml(actualTrack) + '</div>' +
+              (trackChanged ? '<div class="track-change">was ' + escapeHtml(plannedTrack) + '</div>' : '') +
+            '</div>' +
+          '</article>';
+      });
+
+      container.innerHTML = html;
+      lastSuccessfulHtml = html;
+    }
+
+    function showError() {
+      var container = document.getElementById('departures');
+      if (lastSuccessfulHtml) {
+        container.innerHTML = lastSuccessfulHtml;
+      } else {
+        container.innerHTML = '<div class="status">Departures are temporarily unavailable.</div>';
+      }
+    }
+
+    function loadDepartures() {
+      var url = WORKER_URL + '?station=' + encodeURIComponent(STATION_CODE) + '&_=' + Date.now();
+
+      fetch(url, { cache: 'no-store' })
+        .then(function (response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.json();
+        })
+        .then(renderDepartures)
+        .catch(showError);
+    }
+
+    loadDepartures();
+    setInterval(loadDepartures, REFRESH_INTERVAL_MS);
+
+    setTimeout(function () {
+      window.location.reload();
+    }, 21600000);
+  </script>
+</body>
+</html>
